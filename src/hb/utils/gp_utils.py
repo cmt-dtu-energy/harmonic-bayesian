@@ -15,6 +15,8 @@ from numpy import ndarray
 from sklearn.gaussian_process import GaussianProcessRegressor as GPR
 from sklearn.gaussian_process.kernels import ExpSineSquared as PK
 
+from hb.kernels import curl_free
+
 from .data_utils import Dataset, _potential, cart
 
 
@@ -162,7 +164,7 @@ def construct_gp(params: PyTree, training_set: Dataset, mode: str) -> GP:
     elif mode == "div-free":
         k = kernels.div_free(base_kernel)
     elif mode == "curl-free":
-        k = kernels.curl_free(base_kernel)
+        k = curl_free(base_kernel)
     else:
         raise NotImplementedError
 

@@ -4,9 +4,19 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "hb"
-version = "0.0.1"
-authors = [{ name = "Ignacio Peis", email = "peis@ugr.es" }]
-description = "Statistical solutions to underdetermined Laplace’s equation."
+version = "1.0.0"
+authors = [
+  { name = "Stefan Pollok" },
+  { name = "Ignacio Peis" },
+  { name = "Elizabeth Louise Baker" },
+  { name = "Berian James" },
+  { name = "Kristoffer Stensbo-Smidt" },
+  { name = "Jes Frellsen" },
+  { name = "Rasmus Bjørk" },
+]
+description = "Code for the paper 'Statistical solutions to underdetermined Laplace's equation'."
+readme = "README.md"
+license = { file = "LICENSE" }
 requires-python = ">=3.12"
 dynamic = ["dependencies", "optional-dependencies"]
 
@@ -21,7 +31,7 @@ dev = { file = ['requirements-dev.txt'] }
 where = ["src"]
 
 [tool.mypy]
-python_version = ">=3.12"
+python_version = "3.12"
 warn_return_any = true
 warn_unused_configs = true
 warn_unused_ignores = true

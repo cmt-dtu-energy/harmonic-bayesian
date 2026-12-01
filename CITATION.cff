@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "Statistical solutions to underdetermined Laplace's equation"
+type: software
+license: MIT
+repository-code: "https://github.com/cmt-dtu-energy/harmonic-bayesian"
+authors:
+  - given-names: Stefan
+    family-names: Pollok
+  - given-names: Ignacio
+    family-names: Peis
+  - given-names: Elizabeth Louise
+    family-names: Baker
+  - given-names: Berian
+    family-names: James
+  - given-names: Kristoffer
+    family-names: Stensbo-Smidt
+  - given-names: Jes
+    family-names: Frellsen
+  - given-names: Rasmus
+    family-names: Bjørk

@@ -655,6 +655,12 @@ if __name__ == "__main__":
     if not output_folder.exists():
         output_folder.mkdir(parents=True, exist_ok=True)
 
+    # Held-out evaluation of the analytical solution: Table 1 of the paper
+    eval_fn_path = output_folder / "results_eval_fn.pkl"
+    if eval_fn_path.exists():
+        df_fn = to_long(pd.read_pickle(eval_fn_path))
+        table_magnetic(df_fn[df_fn["method"].isin(METHOD_STYLE)])
+
     # Held-out evaluation of the magnetic experiments (experiments/exp_eval.py)
     eval_path = output_folder / "results_eval.pkl"
     if eval_path.exists():
@@ -662,7 +668,7 @@ if __name__ == "__main__":
         # Only the methods in the paper (the potential GP is equivalent to the
         # curl-free GP and is left out)
         df_long = df_long[df_long["method"].isin(METHOD_STYLE)]
-        # Paper: Table 2, Fig. 5 and Fig. 6 (Fig. 7 is fig_magnetic_example.py)
+        # Paper: Table 2 and Fig. 6 (Fig. 7 is fig_magnetic_example.py)
         table_magnetic(df_long)
         plot_metric_vs(df_long, ("noise", "percentage"), "rel_l2")
         plot_calibration_grouped(df_long)

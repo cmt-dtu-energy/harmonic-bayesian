@@ -1,4 +1,5 @@
 beartype>=0.20.2
+dgp @ git+https://github.com/kstensbo/dgp.git@f0d80d6cafee994ad6239e700e3de730a6396530
 equinox>=0.12.1
 h5py>=3.13.0
 imageio>=2.37.2
@@ -9,9 +10,13 @@ jax_tqdm>=0.3.1
 jaxtyping>=0.3.1
 matplotlib>=3.10.1
 ml-collections>=1.0.0
+numpy
 optax>=0.2.4
 pandas>=2.3.0
 prettytable>=3.16.0
+pyyaml
 scienceplots>=2.1.1
 scikit-learn>=1.6.1
+scipy
+tqdm
 wandb>=0.19.9

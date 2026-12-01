@@ -1,3 +1,4 @@
+import argparse
 from pathlib import Path
 
 import jax.random as jr
@@ -98,14 +99,14 @@ if __name__ == "__main__":
             "seed",
         ],
     )
-    modes = [
-        "pinn",
-        "hmc",
-        "standard",
-        "curl-free",
-        "div-free",
-        "curl-free-msp",
-    ]
+    # E.g. `python exp_matrix.py --modes hmc` regenerates only the HMC chains
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--modes",
+        nargs="+",
+        default=["pinn", "hmc", "standard", "curl-free", "div-free", "curl-free-msp"],
+    )
+    modes = parser.parse_args().modes
 
     # res = single_run(
     #     percentage=0.1,
